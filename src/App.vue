@@ -360,6 +360,7 @@
                         <p class="section-lead">Ответим в течение рабочего дня.</p>
                         <h3>+7 000 000-00-00<br />hello@nova-lab.example</h3>
                     </div>
+                    <ContactForm />
                 </div>
             </section>
         </main>
@@ -369,6 +370,7 @@
                 ><RouterLink to="#top">Наверх ↑</RouterLink>
             </div>
         </footer>
+        <ContactModal />
     </div>
 </template>
 

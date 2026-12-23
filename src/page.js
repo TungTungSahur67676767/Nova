@@ -1,11 +1,16 @@
 /*jslint browser, unordered, long, variable*/
 import {animate} from "motion";
 import {onMounted, onUnmounted, ref} from "vue";
-import {useRouter} from "vue-router";
+import {useRoute, useRouter} from "vue-router";
+import {useContactStore} from "./stores/contact.js";
+import ContactForm from "./components/ContactForm.vue";
+import ContactModal from "./components/ContactModal.vue";
 import content from "./content.js";
 
 function setup() {
+    const store = useContactStore();
     const router = useRouter();
+    const route = useRoute();
     const wide = window.matchMedia("(min-width: 960px)");
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     const desktop = ref(wide.matches);
@@ -107,9 +112,12 @@ function setup() {
             closeMenu();
         }
     }
-    function openContact() {
+    function openContact(event) {
+        const box = event.currentTarget.getBoundingClientRect();
         closeMenu();
-        router.push({hash: "#contact"});
+        // Окно появляется из центра нажатой кнопки.
+        store.lastTrigger = {x: box.left + box.width / 2, y: box.top + box.height / 2};
+        router.push({query: {...route.query, dialog: "contact"}, hash: route.hash, state: {novaDialog: true}});
     }
     function nextReview() {
         // Остаток от деления возвращает нас к первому отзыву после последнего.
@@ -146,5 +154,5 @@ function setup() {
         video: "./assets/video.mp4"
     };
 }
-const options = {setup};
+const options = {components: {ContactForm, ContactModal}, setup};
 export {options};
