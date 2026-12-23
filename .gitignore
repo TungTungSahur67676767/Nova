@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.env*
+!.env.example
+*.log
+.~lock*
+project.odt
+project.pdf
+project/*
+!project/img/
+project/img/*
+!project/img/video.mp4
+raf*.html
+css-transition.html
+.local/

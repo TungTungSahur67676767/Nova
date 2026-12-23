@@ -1,0 +1,8 @@
+:root { font-family: Arial, sans-serif; color: #15182c; background: #f7f7fb; font-synthesis: none; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+.starter { width: min(760px, calc(100% - 40px)); margin: 12vh auto; }
+.eyebrow { color: #5148c9; font-weight: 700; }
+h1 { font-size: clamp(56px, 10vw, 100px); margin: 16px 0; }
+.starter a { color: #4038b5; }
+.starter section { margin-top: 72px; padding: 28px; border-radius: 20px; background: #fff; }
